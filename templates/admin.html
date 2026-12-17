@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hamid Job Center - Admin</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #111827;
+            color: white;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1f2937;
+            margin-top: 30px;
+        }
+
+        th, td {
+            padding: 15px;
+            border: 1px solid #374151;
+            text-align: center;
+        }
+
+        th {
+            background: #2563eb;
+        }
+
+        tr:hover {
+            background: #374151;
+        }
+
+        a {
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Hamid Job Center - Applicants</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Resume</th>
+        </tr>
+
+        {% for applicant in applicants %}
+        <tr>
+            <td>{{ applicant[0] }}</td>
+            <td>{{ applicant[1] }}</td>
+            <td>{{ applicant[2] }}</td>
+            <td>
+                {% if applicant[3] %}
+                    <a href="/uploads/{{ applicant[3] }}">Download Resume</a>
+                {% else %}
+                    No Resume
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

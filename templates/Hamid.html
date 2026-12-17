@@ -1,0 +1,19 @@
+<h1>Hamid Job Center</h1>
+<p>Find Your Dream Job</p>
+
+<h2>Submit Your Resume</h2>
+
+<form action="/submit" method="POST" enctype="multipart/form-data">
+
+    <label>Full Name:</label>
+    <input type="text" name="name" required>
+
+    <label>Phone Number:</label>
+    <input type="tel" name="phone" required>
+
+    <label>Upload Your Resume:</label>
+    <input type="file" name="resume" accept=".pdf,.doc,.docx" required>
+
+    <button type="submit">Submit Resume</button>
+
+</form>
