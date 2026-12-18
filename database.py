@@ -1,6 +1,8 @@
 import sqlite3
+
 connection = sqlite3.connect("jobs.db")
 cursor = connection.cursor()
+
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS applicants (
     id INTEGER PRIMARY KEY,
@@ -9,6 +11,13 @@ CREATE TABLE IF NOT EXISTS applicants (
     resume TEXT
 )
 """)
+
+cursor.execute("""
+CREATE UNIQUE INDEX IF NOT EXISTS unique_phone
+ON applicants(phone)
+""")
+
 connection.commit()
-cursor.execute("INSERT INTO applicants (name, phone, resume) VALUES (?, ?, ?)", ("Hamid", "09120000000", "Hamid.pdf"))
-connection.commit()
+connection.close()
+
+print("Database initialized successfully!")
